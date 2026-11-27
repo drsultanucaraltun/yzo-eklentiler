@@ -31,7 +31,7 @@ Kurulum Mac'te denendi.
 
 Claude Code'da senaryo belgesini verip "bu senaryonun Hazır mıyız bölümünden etkileşimli video yap" deyin. Seslendirme geldiğinde "seslendirme geldi, videoyu güncelle" demeniz yeterli.
 
-Seslendirmeni yapacak kişiye [SESLENDIRME-YONERGESI.md](SESLENDIRME-YONERGESI.md) dosyasını gönderin.
+Seslendirmeyi yapacak kişiye [SESLENDIRME-YONERGESI.md](SESLENDIRME-YONERGESI.md) dosyasını gönderin.
 
 ## Güncelleme
 
