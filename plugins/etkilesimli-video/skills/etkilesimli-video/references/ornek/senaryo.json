@@ -1,0 +1,513 @@
+{
+ "ayar": {
+  "ara": 0.24
+ },
+ "baslik": "Algoritma, Akış Diyagramı ve Test",
+ "storylineDegiskeni": "HazirMiyizBitti",
+ "sahneler": [
+  {
+   "id": "giris",
+   "ad": "Giriş",
+   "kam": 0.022,
+   "kuyruk": 0.74,
+   "akis": [
+    {
+     "cumle": "ana_02",
+     "metin": "Önceki ünitelerde problemleri çözmek için algoritma yazmayı ve akış diyagramı tasarlamayı öğrendiniz.",
+     "once": 2.8
+    },
+    {
+     "cumle": "ana_03",
+     "metin": "Peki tasarlanan bir akış diyagramının her durumda doğru çalıştığından nasıl emin olabiliriz?"
+    },
+    {
+     "cumle": "ana_04",
+     "metin": "Gelin bir akış diyagramını birlikte deneyelim.",
+     "once": 0.16
+    }
+   ]
+  },
+  {
+   "id": "not-hesaplayici",
+   "ad": "Not Hesaplayıcı",
+   "kam": 0.02,
+   "kuyruk": 0.76,
+   "akis": [
+    {
+     "cumle": "ana_05",
+     "metin": "Not Hesaplayıcı"
+    },
+    {
+     "cumle": "ana_06",
+     "metin": "Bir okul için not hesaplayan bir program hazırlanacak.",
+     "once": 0.33
+    },
+    {
+     "cumle": "ana_07",
+     "metin": "Programın akış diyagramı ekranda görülüyor."
+    },
+    {
+     "cumle": "ana_08",
+     "metin": "Önce üç sınav notu girilir."
+    },
+    {
+     "cumle": "ana_09",
+     "metin": "Ardından bu notların ortalaması hesaplanır."
+    },
+    {
+     "cumle": "ana_10",
+     "metin": "Ortalama 50 veya üzerindeyse ekrana ortalama ile birlikte “Geçti”, 50’nin altındaysa “Kaldı” yazdırılır."
+    },
+    {
+     "cumle": "ana_11",
+     "metin": "Akış diyagramı hazır ve kodlamaya geçilmek isteniyor."
+    },
+    {
+     "cumle": "ana_12",
+     "metin": "Peki bu akış diyagramı gerçekten doğru çalışıyor mu?"
+    },
+    {
+     "cumle": "ana_13",
+     "metin": "Kodlamadan önce birkaç veriyle deneyelim."
+    }
+   ]
+  },
+  {
+   "id": "deneme-1",
+   "ad": "Test: 1. Deneme",
+   "kam": 0.018,
+   "kuyruk": 0.72,
+   "akis": [
+    {
+     "cumle": "ana_14",
+     "metin": "Test: 1. Deneme"
+    },
+    {
+     "cumle": "ana_15",
+     "metin": "Akış diyagramını ilk olarak 60, 70 ve 80 notlarıyla deniyoruz."
+    },
+    {
+     "cumle": "ana_16",
+     "metin": "Program ortalamayı 156,67 olarak hesapladı ve “Geçti” yazdı.",
+     "once": 1.57
+    },
+    {
+     "cumle": "ana_17",
+     "metin": "Sizce bu sonuç doğru mu?"
+    },
+    {
+     "etkilesim": {
+      "id": "e1",
+      "tur": "secim",
+      "once": -0.31,
+      "gecis": 3.0,
+      "dogru": 1,
+      "butonlar": [
+       {
+        "x": 880,
+        "y": 650,
+        "w": 300,
+        "h": 104,
+        "ad": "Doğru"
+       },
+       {
+        "x": 1224,
+        "y": 650,
+        "w": 300,
+        "h": 104,
+        "ad": "Hatalı"
+       }
+      ],
+      "geriBildirim": {
+       "x": 880,
+       "y": 800,
+       "dogru": "Doğru tespit! Beklenen ortalama: 70",
+       "yanlis": "Tekrar düşünelim. Beklenen ortalama: 70"
+      },
+      "dallar": {
+       "dogru": [
+        {
+         "cumle": "e1_dogru_01",
+         "metin": "Doğru tespit! Notların hiçbiri 100’ü geçmiyor."
+        },
+        {
+         "cumle": "e1_dogru_02",
+         "metin": "Bu notların ortalaması 156,67 olamaz."
+        },
+        {
+         "cumle": "e1_dogru_03",
+         "metin": "Beklenen ortalama 70’tir."
+        }
+       ],
+       "yanlis": [
+        {
+         "cumle": "e1_yanlis_01",
+         "metin": "Tekrar düşünelim. Ortalama, notların en küçüğü ile en büyüğü arasında bir değer olmalıdır."
+        },
+        {
+         "cumle": "e1_yanlis_02",
+         "metin": "156,67 bu aralıkta değil."
+        },
+        {
+         "cumle": "e1_yanlis_03",
+         "metin": "Beklenen ortalama 70’tir."
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "deneme-2",
+   "ad": "Test: 2. Deneme",
+   "kam": 0.015,
+   "kuyruk": 0.72,
+   "akis": [
+    {
+     "cumle": "ana_18",
+     "metin": "Test: 2. Deneme"
+    },
+    {
+     "cumle": "ana_19",
+     "metin": "Bu kez 20, 30 ve 40 notlarını giriyoruz."
+    },
+    {
+     "cumle": "ana_20",
+     "metin": "Program ortalamayı 63,33 hesapladı ve “Geçti” yazdı.",
+     "once": 2.98
+    },
+    {
+     "cumle": "ana_21",
+     "metin": "Oysa bu notların ortalaması 30’dur."
+    },
+    {
+     "cumle": "ana_22",
+     "metin": "Öğrencinin dersten kalması gerekirdi."
+    },
+    {
+     "cumle": "ana_23",
+     "metin": "Bu program okulda test edilmeden kullanılsaydı ne olurdu?"
+    },
+    {
+     "cumle": "ana_24",
+     "metin": "Kartlara tıklayarak inceleyiniz.",
+     "once": 0.97
+    },
+    {
+     "etkilesim": {
+      "id": "k1",
+      "tur": "tikla",
+      "once": -0.31,
+      "gecis": 2.0,
+      "alanlar": [
+       {
+        "x": 1010,
+        "y": 190,
+        "w": 834,
+        "h": 176,
+        "ad": "1. kartı açınız."
+       }
+      ]
+     }
+    },
+    {
+     "cumle": "ana_25",
+     "metin": "Dersten kalan öğrenciler geçmiş gibi görünürdü."
+    },
+    {
+     "etkilesim": {
+      "id": "k2",
+      "tur": "tikla",
+      "once": 0.16,
+      "gecis": 0.0,
+      "alanlar": [
+       {
+        "x": 1010,
+        "y": 400,
+        "w": 834,
+        "h": 176,
+        "ad": "2. kartı açınız."
+       }
+      ]
+     }
+    },
+    {
+     "cumle": "ana_26",
+     "metin": "Öğrencilere ve velilere yanlış bilgi verilirdi.",
+     "once": -0.3
+    },
+    {
+     "etkilesim": {
+      "id": "k3",
+      "tur": "tikla",
+      "once": 0.08,
+      "gecis": 0.0,
+      "alanlar": [
+       {
+        "x": 1010,
+        "y": 610,
+        "w": 834,
+        "h": 176,
+        "ad": "3. kartı açınız."
+       }
+      ]
+     }
+    },
+    {
+     "cumle": "ana_27",
+     "metin": "Hata fark edildiğinde tüm öğrencilerin ortalamalarının yeniden hesaplanması gerekirdi.",
+     "once": -0.3
+    },
+    {
+     "cumle": "ana_28",
+     "metin": "Karneler, raporlar ve öğrencilere verilen bilgiler tek tek düzeltilmek zorunda kalınırdı.",
+     "once": 0.58
+    },
+    {
+     "cumle": "ana_29",
+     "metin": "Bu durum öğretmenler ve okul yönetimi için ciddi zaman ve emek kaybı demektir."
+    },
+    {
+     "cumle": "ana_30",
+     "metin": "Oysa akış diyagramı kodlamadan önce test edilseydi hata birkaç denemede tespit edilip kolayca düzeltilebilirdi."
+    }
+   ]
+  },
+  {
+   "id": "deneme-3",
+   "ad": "Test: 3. Deneme",
+   "kam": 0.018,
+   "kuyruk": 0.28,
+   "akis": [
+    {
+     "cumle": "ana_31",
+     "metin": "Test: 3. Deneme"
+    },
+    {
+     "cumle": "ana_32",
+     "metin": "Son olarak 0, 0 ve 90 notlarını giriyoruz."
+    },
+    {
+     "cumle": "ana_33",
+     "metin": "Program ortalamayı 30 olarak hesapladı ve “Kaldı” yazdı. Bu sonuç doğru.",
+     "once": 1.7
+    },
+    {
+     "cumle": "ana_34",
+     "metin": "Peki bu doğru sonuç, akış diyagramının doğru olduğunu gösterir mi? Seçiminizi yapınız."
+    },
+    {
+     "etkilesim": {
+      "id": "e3",
+      "tur": "secim",
+      "once": -0.31,
+      "gecis": 3.0,
+      "dogru": 1,
+      "butonlar": [
+       {
+        "x": 880,
+        "y": 670,
+        "w": 300,
+        "h": 104,
+        "ad": "Evet"
+       },
+       {
+        "x": 1224,
+        "y": 670,
+        "w": 300,
+        "h": 104,
+        "ad": "Hayır"
+       }
+      ],
+      "geriBildirim": {
+       "x": 880,
+       "y": 810,
+       "dogru": "Harika! Bazı veriler hatayı gizleyebilir.",
+       "yanlis": "Tekrar düşünelim. Bazı veriler hatayı gizleyebilir."
+      },
+      "dallar": {
+       "dogru": [
+        {
+         "cumle": "e3_dogru_01",
+         "metin": "Harika! Bu veride ilk iki not 0 olduğu için hata ortaya çıkmadı."
+        },
+        {
+         "cumle": "e3_dogru_02",
+         "metin": "Bazı veriler hatayı gizleyebilir."
+        },
+        {
+         "cumle": "e3_dogru_03",
+         "metin": "Bu yüzden akış diyagramı farklı verilerle denenmelidir."
+        }
+       ],
+       "yanlis": [
+        {
+         "cumle": "e3_yanlis_01",
+         "metin": "Tekrar düşünelim. Önceki iki denemede aynı akış diyagramı yanlış sonuç üretti."
+        },
+        {
+         "cumle": "e3_yanlis_02",
+         "metin": "Bazı veriler hatayı gizleyebilir."
+        },
+        {
+         "cumle": "e3_yanlis_03",
+         "metin": "Tek bir doğru sonuç, akış diyagramının doğru olduğunu göstermez."
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hata-nerede",
+   "ad": "Hata Nerede?",
+   "kam": 0.018,
+   "kuyruk": 0.73,
+   "akis": [
+    {
+     "cumle": "ana_35",
+     "metin": "Hata Nerede?"
+    },
+    {
+     "cumle": "ana_36",
+     "metin": "Üç denemenin ikisinde sonuç yanlış çıktı.",
+     "once": 0.09
+    },
+    {
+     "cumle": "ana_37",
+     "metin": "Sizce hata akış diyagramının hangi adımında?"
+    },
+    {
+     "cumle": "ana_38",
+     "metin": "Hatalı olduğunu düşündüğünüz adıma tıklayınız."
+    },
+    {
+     "etkilesim": {
+      "id": "e4",
+      "tur": "bul",
+      "once": 0.03,
+      "gecis": 3.9,
+      "dogru": 2,
+      "hak": 3,
+      "alanlar": [
+       {
+        "x": 450.2,
+        "y": 156.9,
+        "w": 225.6,
+        "h": 79.0,
+        "ad": "Başla adımı"
+       },
+       {
+        "x": 328.0,
+        "y": 292.3,
+        "w": 470.0,
+        "h": 90.2,
+        "ad": "Not1, Not2, Not3 gir adımı"
+       },
+       {
+        "x": 262.2,
+        "y": 438.0,
+        "w": 601.6,
+        "h": 90.2,
+        "ad": "Ort = Not1 + Not2 + Not3 / 3 adımı"
+       },
+       {
+        "x": 393.8,
+        "y": 567.7,
+        "w": 338.4,
+        "h": 169.2,
+        "ad": "Ort >= 50 ? adımı"
+       },
+       {
+        "x": 149.4,
+        "y": 783.0,
+        "w": 376.0,
+        "h": 105.3,
+        "ad": "Geçti yazdır adımı"
+       },
+       {
+        "x": 600.6,
+        "y": 783.0,
+        "w": 376.0,
+        "h": 105.3,
+        "ad": "Kaldı yazdır adımı"
+       },
+       {
+        "x": 450.2,
+        "y": 960.6,
+        "w": 225.6,
+        "h": 79.0,
+        "ad": "Bitir adımı"
+       }
+      ],
+      "hakGostergesi": {
+       "x": 1060,
+       "y": 301
+      },
+      "yanlisGeriBildirim": {
+       "x": 1060,
+       "y": 404,
+       "metin": "Bu adım doğru çalışıyor.",
+       "sesMetni": "Bu adım beklendiği gibi çalışıyor. Ortalamanın hesaplandığı adımı yeniden inceleyiniz.",
+       "cumle": "e4_yanlis_01"
+      }
+     }
+    },
+    {
+     "cumle": "ana_39",
+     "metin": "Evet, hata bu adımda!"
+    },
+    {
+     "cumle": "ana_40",
+     "metin": "Bilgisayar işlem önceliğine göre önce bölme işlemini yapar."
+    },
+    {
+     "cumle": "ana_41",
+     "metin": "Bu yüzden yalnızca Not3, 3’e bölünür ve sonuç diğer iki nota eklenir."
+    }
+   ]
+  },
+  {
+   "id": "dusunelim",
+   "ad": "Düşünelim",
+   "kam": 0.016,
+   "kuyruk": 2.33,
+   "akis": [
+    {
+     "cumle": "ana_42",
+     "metin": "Düşünelim"
+    },
+    {
+     "cumle": "ana_43",
+     "metin": "Not hesaplayıcı akış diyagramıyla ilgili bazı soruları birlikte düşünelim.",
+     "once": 0.23
+    },
+    {
+     "cumle": "ana_44",
+     "metin": "Bu akış diyagramı doğru mu? Buna nasıl karar verdiniz?"
+    },
+    {
+     "cumle": "ana_45",
+     "metin": "Hataları ortaya çıkarmak için bir akış diyagramını hangi verilerle denemek gerekir?",
+     "once": 0.25
+    },
+    {
+     "cumle": "ana_46",
+     "metin": "Akış diyagramı test edilmeden kodlansaydı program nasıl sonuçlar üretirdi?"
+    },
+    {
+     "cumle": "ana_47",
+     "metin": "Hataları kodlamaya geçmeden önce fark etmenin ne gibi yararları olabilir?",
+     "once": 0.51
+    },
+    {
+     "cumle": "ana_48",
+     "metin": "Bu soruların cevaplarını Öğrenelim bölümünde birlikte bulacağız.",
+     "once": 0.23
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "yzo-eklentiler",
+  "owner": { "name": "Yapay Zekâ Okulum (YZO)" },
+  "metadata": {
+    "description": "Yapay Zekâ Okulum içerik ekibi için Claude Code eklentileri."
+  },
+  "plugins": [
+    {
+      "name": "etkilesimli-video",
+      "source": "./plugins/etkilesimli-video",
+      "description": "Senaryodaki bir bölümü (Hazır mıyız, Öğrenelim vb.) duraklı, etkileşimli bir ders videosuna çevirir: Motion filmi, kayıt listesi, zamanlama ve Articulate'e gömülen oynatıcı.",
+      "version": "1.0.0"
+    }
+  ]
+}

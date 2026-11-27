@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konum ve zaman bulucu</title>
+<style>
+:root{--zemin:#FFFFFF;--lacivert:#1C2B45;--mavi:#2B62B0;--kiremit:#B5452F;--yesil:#2E7D4F;--hardal:#E0A92E;--kagit:#F6F7F8;--sis:#C6CBD2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--lacivert);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--sis);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h1{font-size:19px;margin:0 12px 0 0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;padding:16px 20px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+#kutu{position:relative;background:#000;aspect-ratio:16/9;user-select:none;touch-action:none;cursor:crosshair}
+#kutu video{position:absolute;inset:0;width:100%;height:100%}
+#cizim{position:absolute;inset:0;width:100%;height:100%}
+.denetim{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button,.dugme{font:inherit;border:0;border-radius:8px;padding:8px 14px;background:var(--mavi);color:#fff;cursor:pointer}
+button.ikincil{background:var(--kagit);color:var(--lacivert);box-shadow:inset 0 0 0 1px var(--sis)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hardal);outline-offset:2px}
+input[type=range]{flex:1;min-width:200px}
+.zaman{font:600 18px ui-monospace,Menlo,Consolas,monospace;min-width:120px}
+aside{display:flex;flex-direction:column;gap:14px}
+.kart{background:var(--kagit);border-radius:10px;padding:12px 14px}
+.kart h2{font-size:15px;margin:0 0 8px}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#fff;border-radius:6px;padding:8px;min-height:38px}
+.ipucu{font-size:14px;color:#4A5568}
+#duraklar button{margin:0 6px 6px 0}
+.bildirim{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--lacivert);color:#fff;padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .2s}
+.bildirim.acik{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>Konum ve zaman bulucu</h1>
+  <label class="dugme" for="dosya">Video seç</label>
+  <input type="file" id="dosya" accept="video/*" hidden>
+  <span class="ipucu">Bu sayfa oynatıcı klasöründeyse video.mp4 ve veri.js kendiliğinden açılır.</span>
+</header>
+<main>
+  <section>
+    <div id="kutu"><video id="video" preload="auto" playsinline muted></video><canvas id="cizim" width="1920" height="1080"></canvas></div>
+    <div class="denetim">
+      <button type="button" id="oynat">Oynat</button>
+      <button type="button" class="ikincil" id="geri" title="Bir kare geri (←)">◀ kare</button>
+      <button type="button" class="ikincil" id="ileri" title="Bir kare ileri (→)">kare ▶</button>
+      <span class="zaman" id="zaman">0,00 sn</span>
+      <input type="range" id="konum" min="0" max="1" step="0.01" value="0" aria-label="Video konumu">
+      <button type="button" id="zamanKopya">Zamanı kopyala</button>
+    </div>
+    <p class="ipucu">Video üzerinde fareyle sürükleyerek bir alan çizin: konum 1920×1080 karesine göre hesaplanır. ← / → bir kare, Shift ile bir saniye kaydırır. Boşluk tuşu oynatır.</p>
+  </section>
+  <aside>
+    <div class="kart">
+      <h2>Son çizilen alan</h2>
+      <pre id="alan">—</pre>
+      <div class="denetim"><button type="button" id="alanKopya">Alanı kopyala</button><button type="button" class="ikincil" id="noktaKopya">Sol üst noktayı kopyala</button></div>
+    </div>
+    <div class="kart">
+      <h2>veri.js'teki duraklar</h2>
+      <div id="duraklar"><span class="ipucu">veri.js bulunamadı. Oynatıcı klasöründe açarsanız duraklar ve tıklama alanları burada görünür.</span></div>
+      <p class="ipucu">Mavi çerçeve: tıklama alanı. Yeşil: doğru seçenek. Hardal: geri bildirim kâğıdının sol üst köşesi.</p>
+    </div>
+  </aside>
+</main>
+<div class="bildirim" id="bildirim" role="status"></div>
+<script src="veri.js" onerror="void 0"></script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var video = $('video'), tuval = $('cizim'), c = tuval.getContext('2d');
+var V = window.VERI || null, secili = null, surukle = null;
+function bildir(m){ var b = $('bildirim'); b.textContent = m; b.classList.add('acik'); clearTimeout(bildir.z); bildir.z = setTimeout(function(){ b.classList.remove('acik'); }, 1400); }
+function kopyala(m){ (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(function(){ bildir('Kopyalandı: ' + m); }, function(){ window.prompt('Kopyalayın:', m); }); }
+function sn(t){ return t.toFixed(2).replace('.', ','); }
+video.src = (V && V.video) || 'video.mp4';
+video.addEventListener('error', function(){ if (!video.dataset.dosya) bildir('video.mp4 bulunamadı; "Video seç" ile açın.'); });
+$('dosya').addEventListener('change', function(){ var f = this.files[0]; if (!f) return; video.dataset.dosya = '1'; video.src = URL.createObjectURL(f); });
+video.addEventListener('loadedmetadata', function(){ $('konum').max = video.duration; ciz(); });
+video.addEventListener('timeupdate', ciz); video.addEventListener('seeked', ciz);
+$('konum').addEventListener('input', function(){ video.currentTime = +this.value; });
+$('oynat').addEventListener('click', function(){ if (video.paused) video.play(); else video.pause(); });
+video.addEventListener('play', function(){ $('oynat').textContent = 'Duraklat'; });
+video.addEventListener('pause', function(){ $('oynat').textContent = 'Oynat'; });
+function kay(d){ video.pause(); video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + d)); }
+$('geri').addEventListener('click', function(){ kay(-1 / 30); });
+$('ileri').addEventListener('click', function(){ kay(1 / 30); });
+document.addEventListener('keydown', function(e){
+  if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+  if (e.key === 'ArrowLeft'){ kay(e.shiftKey ? -1 : -1 / 30); e.preventDefault(); }
+  if (e.key === 'ArrowRight'){ kay(e.shiftKey ? 1 : 1 / 30); e.preventDefault(); }
+  if (e.key === ' ' && e.target.tagName !== 'BUTTON'){ $('oynat').click(); e.preventDefault(); }
+});
+$('zamanKopya').addEventListener('click', function(){ kopyala(video.currentTime.toFixed(2)); });
+function yerel(e){ var r = tuval.getBoundingClientRect(); return {x:Math.round((e.clientX - r.left) / r.width * 1920), y:Math.round((e.clientY - r.top) / r.height * 1080)}; }
+tuval.addEventListener('pointerdown', function(e){ video.pause(); surukle = yerel(e); secili = {x:surukle.x, y:surukle.y, w:0, h:0}; tuval.setPointerCapture(e.pointerId); ciz(); });
+tuval.addEventListener('pointermove', function(e){ if (!surukle) return; var p = yerel(e); secili = {x:Math.min(p.x, surukle.x), y:Math.min(p.y, surukle.y), w:Math.abs(p.x - surukle.x), h:Math.abs(p.y - surukle.y)}; ciz(); });
+tuval.addEventListener('pointerup', function(){ surukle = null; yaz(); });
+function alanMetni(){ return secili ? '{"x":' + secili.x + ',"y":' + secili.y + ',"w":' + secili.w + ',"h":' + secili.h + ',"ad":""}' : ''; }
+function yaz(){ $('alan').textContent = secili ? alanMetni() + '\nzaman: ' + video.currentTime.toFixed(2) + ' sn' : '—'; }
+$('alanKopya').addEventListener('click', function(){ if (secili) kopyala(alanMetni()); });
+$('noktaKopya').addEventListener('click', function(){ if (secili) kopyala('"x":' + secili.x + ',"y":' + secili.y); });
+// Bir sahnenin kamera itmesi: oynatıcıdaki gibi alanları büyütür
+function itme(t){
+  if (!V || !V.sahneler) return 1;
+  var bas = 0;
+  for (var i = 0; i < V.sahneler.length; i++){
+    var s = V.sahneler[i];
+    if (t < s.son){
+      if (!s.kam) return 1;
+      var p = Math.max(0, Math.min(1, (t - bas) / (s.eski || (s.son - bas))));
+      if (s.tt){ p = Math.max(0, Math.min(1, zaman(s.tt, t - bas) / s.eski)); }
+      p = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      return 1 + s.kam * p;
+    }
+    bas = s.son;
+  }
+  return 1;
+}
+function zaman(c, x){ if (x <= c[0][1]) return x; for (var i = 1; i < c.length; i++) if (x <= c[i][1]) return c[i-1][0] + (x - c[i-1][1]) * (c[i][0] - c[i-1][0]) / Math.max(1e-6, c[i][1] - c[i-1][1]); return c[c.length-1][0] + (x - c[c.length-1][1]); }
+function ciz(){
+  var t = video.currentTime || 0;
+  $('zaman').textContent = sn(t) + ' sn'; $('konum').value = t;
+  c.clearRect(0, 0, 1920, 1080);
+  if (V && V.etkilesimler){
+    var k = itme(t);
+    c.save(); c.translate(960, 540); c.scale(k, k); c.translate(-960, -540);
+    V.etkilesimler.forEach(function(e){
+      if (Math.abs(t - e.durak) > 0.6) return;
+      (e.butonlar || e.alanlar || []).forEach(function(h, i){
+        c.lineWidth = 6; c.strokeStyle = i === e.dogru ? '#2E7D4F' : '#2B62B0'; c.strokeRect(h.x, h.y, h.w, h.h);
+        c.fillStyle = 'rgba(43,98,176,.12)'; c.fillRect(h.x, h.y, h.w, h.h);
+      });
+      [e.geriBildirim, e.yanlisGeriBildirim, e.hakGostergesi].forEach(function(g){ if (g && g.x != null){ c.fillStyle = '#E0A92E'; c.beginPath(); c.arc(g.x, g.y, 14, 0, 7); c.fill(); } });
+    });
+    c.restore();
+  }
+  if (secili){ c.lineWidth = 4; c.setLineDash([16, 10]); c.strokeStyle = '#B5452F'; c.strokeRect(secili.x, secili.y, secili.w, secili.h); c.setLineDash([]); }
+}
+if (V && V.etkilesimler && V.etkilesimler.length){
+  var d = $('duraklar'); d.innerHTML = '';
+  V.etkilesimler.forEach(function(e){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ikincil';
+    b.textContent = e.id + ' · ' + e.tur + ' · ' + sn(e.durak) + ' sn';
+    b.addEventListener('click', function(){ video.pause(); video.currentTime = e.durak; });
+    d.appendChild(b);
+  });
+  (V.sahneler || []).forEach(function(s, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ikincil';
+    b.textContent = (i + 1) + '. sahne sonu · ' + sn(s.son) + ' sn';
+    b.addEventListener('click', function(){ video.pause(); video.currentTime = Math.max(0, s.son - 0.06); });
+    d.appendChild(b);
+  });
+}
+})();
+</script>
+</body>
+</html>

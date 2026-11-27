@@ -1,0 +1,583 @@
+{
+  "baslik": "Hatalı Algoritma ve Akış Diyagramlarının Program Çıktısına Etkisi",
+  "storylineDegiskeni": "HazirMiyizBitti",
+  "video": "video.mp4",
+  "ayar": {
+    "ara": 0.2,
+    "kuyruk": 0.5,
+    "bas": 0.8,
+    "harfSaniye": 14.3,
+    "tahminSabit": 0.69
+  },
+  "sahneler": [
+    {
+      "id": "beklenen-ve-cikan",
+      "ad": "Beklenen ve Çıkan",
+      "kam": 0.022,
+      "bas": 1.2,
+      "akis": [
+        {
+          "cumle": "ana_01",
+          "metin": "Bir program çalıştı ve hiçbir hata mesajı vermedi."
+        },
+        {
+          "cumle": "ana_02",
+          "metin": "Sonuç kesinlikle doğru mudur?",
+          "once": 0.4
+        },
+        {
+          "etkilesim": {
+            "id": "e1",
+            "tur": "secim",
+            "gecis": 1.0,
+            "dogru": 1,
+            "butonlar": [
+              {
+                "x": 60,
+                "y": 690,
+                "w": 380,
+                "h": 104,
+                "ad": "Evet"
+              },
+              {
+                "x": 484,
+                "y": 690,
+                "w": 380,
+                "h": 104,
+                "ad": "Her zaman değil"
+              }
+            ],
+            "geriBildirim": {
+              "x": 60,
+              "y": 846,
+              "dogru": "Tebrikler!",
+              "yanlis": "Tekrar düşününüz."
+            },
+            "dallar": {
+              "dogru": [
+                {
+                  "cumle": "e1_dogru_01",
+                  "metin": "Tebrikler! Hatalı bir algoritma da hata mesajı vermeden çalışabilir."
+                },
+                {
+                  "cumle": "e1_dogru_02",
+                  "metin": "Bunu anlamak için beklenen çıktı ile program çıktısı karşılaştırılır.",
+                  "ortak": true
+                }
+              ],
+              "yanlis": [
+                {
+                  "cumle": "e1_yanlis_01",
+                  "metin": "Tekrar düşününüz. Hatalı bir algoritma da hata mesajı vermeden çalışabilir."
+                },
+                {
+                  "cumle": "e1_yanlis_02",
+                  "metin": "Bunu anlamak için beklenen çıktı ile program çıktısı karşılaştırılır.",
+                  "ortak": true,
+                  "kayit": "e1_dogru_02"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deneme-1",
+      "ad": "Test: 1. Deneme",
+      "kam": 0.018,
+      "akis": [
+        {
+          "cumle": "ana_03",
+          "metin": "Kantinde öğrencilere yüzde 10 indirim yapılıyor."
+        },
+        {
+          "cumle": "ana_04",
+          "metin": "Tutar 200 lira girildi.",
+          "once": 1.0
+        },
+        {
+          "cumle": "ana_05",
+          "metin": "Algoritmayı adım adım izleyiniz. Program ne yazdırır?",
+          "once": 0.5
+        },
+        {
+          "etkilesim": {
+            "id": "e2",
+            "tur": "secim",
+            "gecis": 1.0,
+            "dogru": 1,
+            "butonlar": [
+              {
+                "x": 1000,
+                "y": 640,
+                "w": 300,
+                "h": 104,
+                "ad": "180 TL"
+              },
+              {
+                "x": 1344,
+                "y": 640,
+                "w": 300,
+                "h": 104,
+                "ad": "190 TL"
+              }
+            ],
+            "geriBildirim": {
+              "x": 1000,
+              "y": 796,
+              "dogru": "Tebrikler!",
+              "yanlis": "Tekrar düşününüz."
+            },
+            "dallar": {
+              "dogru": [
+                {
+                  "cumle": "e2_dogru_01",
+                  "metin": "Tebrikler! Program 190 yazdırır."
+                },
+                {
+                  "cumle": "e2_dogru_02",
+                  "metin": "Oysa beklenen çıktı 180’dir. 10 lira yerine yüzde 10 indirim yapılmalıydı.",
+                  "ortak": true,
+                  "once": 0.6
+                },
+                {
+                  "cumle": "e2_dogru_03",
+                  "metin": "Program çalıştı ama yanlış sonuç üretti.",
+                  "once": 0.3
+                }
+              ],
+              "yanlis": [
+                {
+                  "cumle": "e2_yanlis_01",
+                  "metin": "Tekrar düşününüz. Algoritma 200’den yalnızca 10 çıkarıyor. Program 190 yazdırır."
+                },
+                {
+                  "cumle": "e2_yanlis_02",
+                  "metin": "Oysa beklenen çıktı 180’dir. 10 lira yerine yüzde 10 indirim yapılmalıydı.",
+                  "ortak": true,
+                  "once": 0.6,
+                  "kayit": "e2_dogru_02"
+                },
+                {
+                  "cumle": "e2_yanlis_03",
+                  "metin": "Program çalıştı ama yanlış sonuç üretti.",
+                  "once": 0.3,
+                  "kayit": "e2_dogru_03"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deneme-2",
+      "ad": "Test: 2. Deneme",
+      "kam": 0.015,
+      "akis": [
+        {
+          "cumle": "ana_06",
+          "metin": "Bu akış diyagramı 5’ten 1’e geri saymalı.",
+          "once": 0.4
+        },
+        {
+          "cumle": "ana_07",
+          "metin": "Ama çıktı 5, 6, 7 diye artıyor ve hiç durmuyor.",
+          "once": 0.8
+        },
+        {
+          "cumle": "ana_08",
+          "metin": "Hatalı şekle tıklayınız.",
+          "once": 1.6
+        },
+        {
+          "etkilesim": {
+            "id": "e3",
+            "tur": "bul",
+            "gecis": 1.0,
+            "dogru": 3,
+            "hak": 3,
+            "alanlar": [
+              {
+                "x": 210,
+                "y": 145,
+                "w": 240,
+                "h": 90,
+                "ad": "Başla"
+              },
+              {
+                "x": 170,
+                "y": 250,
+                "w": 320,
+                "h": 100,
+                "ad": "Sayaç = 5"
+              },
+              {
+                "x": 190,
+                "y": 363,
+                "w": 280,
+                "h": 104,
+                "ad": "Sayaç çıktısı"
+              },
+              {
+                "x": 120,
+                "y": 485,
+                "w": 420,
+                "h": 100,
+                "ad": "Sayaç = Sayaç + 1"
+              },
+              {
+                "x": 150,
+                "y": 600,
+                "w": 360,
+                "h": 160,
+                "ad": "Sayaç > 0 ? kararı"
+              },
+              {
+                "x": 190,
+                "y": 790,
+                "w": 280,
+                "h": 100,
+                "ad": "Bitti çıktısı"
+              },
+              {
+                "x": 210,
+                "y": 920,
+                "w": 240,
+                "h": 80,
+                "ad": "Bitir"
+              }
+            ],
+            "hakGostergesi": {
+              "x": 900,
+              "y": 716
+            },
+            "yanlisGeriBildirim": {
+              "x": 900,
+              "y": 836,
+              "metin": "Bu şekil doğru çalışıyor.",
+              "cumle": "e3_yanlis_01",
+              "sesMetni": "Bu şekil doğru çalışıyor. Sayacın değiştiği şekle bakınız."
+            }
+          }
+        },
+        {
+          "cumle": "ana_09",
+          "metin": "Doğru tespit! Sayaç her turda azalmak yerine artıyor."
+        },
+        {
+          "cumle": "ana_10",
+          "metin": "Koşul hep doğru kalıyor ve program sonsuz döngüye giriyor.",
+          "once": 0.3
+        }
+      ]
+    },
+    {
+      "id": "deneme-3",
+      "ad": "Test: 3. Deneme",
+      "kam": 0.018,
+      "akis": [
+        {
+          "cumle": "ana_11",
+          "metin": "Bir milyon kayıtlık bir listede Ece adı aranıyor."
+        },
+        {
+          "cumle": "ana_12",
+          "metin": "Ece ikinci kayıtta yer alıyor ve doğru yazdırıldı.",
+          "once": 0.8
+        },
+        {
+          "cumle": "ana_13",
+          "metin": "Ama program durmadı, bir milyon kaydın hepsine baktı.",
+          "once": 0.3
+        },
+        {
+          "cumle": "ana_14",
+          "metin": "Sonuç doğru. Peki sorun ne?",
+          "once": 1.4
+        },
+        {
+          "etkilesim": {
+            "id": "e4",
+            "tur": "secim",
+            "gecis": 1.0,
+            "dogru": 1,
+            "butonlar": [
+              {
+                "x": 1000,
+                "y": 660,
+                "w": 400,
+                "h": 104,
+                "ad": "Yanlış sonuç"
+              },
+              {
+                "x": 1440,
+                "y": 660,
+                "w": 400,
+                "h": 104,
+                "ad": "Yavaş çalışma"
+              }
+            ],
+            "geriBildirim": {
+              "x": 1000,
+              "y": 816,
+              "dogru": "Tebrikler!",
+              "yanlis": "Tekrar düşününüz."
+            },
+            "dallar": {
+              "dogru": [
+                {
+                  "cumle": "e4_dogru_01",
+                  "metin": "Tebrikler! Algoritma gereksiz işlem yapıyor ve program yavaşlıyor."
+                },
+                {
+                  "cumle": "e4_dogru_02",
+                  "metin": "Bu bir performans sorunudur. Ad eşleşince arama durdurulmalıydı.",
+                  "ortak": true,
+                  "once": 0.3
+                }
+              ],
+              "yanlis": [
+                {
+                  "cumle": "e4_yanlis_01",
+                  "metin": "Tekrar düşününüz. Sonuç doğru ama program gereksiz yere uzun çalışıyor."
+                },
+                {
+                  "cumle": "e4_yanlis_02",
+                  "metin": "Bu bir performans sorunudur. Ad eşleşince arama durdurulmalıydı.",
+                  "ortak": true,
+                  "once": 0.3,
+                  "kayit": "e4_dogru_02"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deneme-4",
+      "ad": "Test: 4. Deneme",
+      "kam": 0.016,
+      "akis": [
+        {
+          "cumle": "ana_15",
+          "metin": "Bir uygulamada hesaba girmek için şifre isteniyor.",
+          "once": 0.4
+        },
+        {
+          "cumle": "ana_16",
+          "metin": "Yanlış şifre girildi. Program hatalı şifre yazdı ama hesabı açtı.",
+          "once": 0.6
+        },
+        {
+          "cumle": "ana_17",
+          "metin": "Hatalı oka tıklayınız.",
+          "once": 1.2
+        },
+        {
+          "etkilesim": {
+            "id": "e5",
+            "tur": "bul",
+            "gecis": 1.0,
+            "dogru": 4,
+            "hak": 3,
+            "alanlar": [
+              {
+                "x": 260,
+                "y": 224,
+                "w": 80,
+                "h": 46,
+                "ad": "Başla ile şifre girişi arasındaki ok"
+              },
+              {
+                "x": 260,
+                "y": 350,
+                "w": 80,
+                "h": 42,
+                "ad": "Şifre girişi ile karar arasındaki ok"
+              },
+              {
+                "x": 478,
+                "y": 436,
+                "w": 120,
+                "h": 68,
+                "ad": "Hayır oku"
+              },
+              {
+                "x": 260,
+                "y": 552,
+                "w": 80,
+                "h": 92,
+                "ad": "Evet oku"
+              },
+              {
+                "x": 456,
+                "y": 508,
+                "w": 312,
+                "h": 210,
+                "ad": "Hatalı şifre çıktısından çıkan ok"
+              },
+              {
+                "x": 260,
+                "y": 732,
+                "w": 80,
+                "h": 84,
+                "ad": "Hesap açıldı ile Bitir arasındaki ok"
+              }
+            ],
+            "hakGostergesi": {
+              "x": 980,
+              "y": 696
+            },
+            "yanlisGeriBildirim": {
+              "x": 980,
+              "y": 816,
+              "metin": "Bu ok doğru çalışıyor.",
+              "cumle": "e5_yanlis_01",
+              "sesMetni": "Bu ok doğru çalışıyor. Hatalı şifre yazıldıktan sonraki oka bakınız."
+            }
+          }
+        },
+        {
+          "cumle": "ana_18",
+          "metin": "Doğru tespit! Bu ok, şifre girişine dönmesi gerekirken hesaba bağlanmış."
+        },
+        {
+          "cumle": "ana_19",
+          "metin": "Şifreyi bilmeyen herkes hesaba girebilir. Bu bir güvenlik açığıdır.",
+          "once": 0.3
+        }
+      ]
+    },
+    {
+      "id": "hasar-raporu",
+      "ad": "Hasar Raporu",
+      "kam": 0.016,
+      "akis": [
+        {
+          "cumle": "ana_20",
+          "metin": "Dört denemedeki hataların etkisini görmek için kartlara tıklayınız."
+        },
+        {
+          "etkilesim": {
+            "id": "k1",
+            "tur": "tikla",
+            "gecis": 0.6,
+            "alanlar": [
+              {
+                "x": 100,
+                "y": 170,
+                "w": 840,
+                "h": 370,
+                "ad": "1. kartı açınız."
+              }
+            ]
+          }
+        },
+        {
+          "cumle": "ana_21",
+          "metin": "Kantin: Yanlış sonuç."
+        },
+        {
+          "etkilesim": {
+            "id": "k2",
+            "tur": "tikla",
+            "gecis": 0.6,
+            "alanlar": [
+              {
+                "x": 980,
+                "y": 170,
+                "w": 840,
+                "h": 370,
+                "ad": "2. kartı açınız."
+              }
+            ]
+          }
+        },
+        {
+          "cumle": "ana_22",
+          "metin": "Geri sayım: Sonsuz döngü, yani beklenmedik davranış."
+        },
+        {
+          "etkilesim": {
+            "id": "k3",
+            "tur": "tikla",
+            "gecis": 0.6,
+            "alanlar": [
+              {
+                "x": 100,
+                "y": 580,
+                "w": 840,
+                "h": 370,
+                "ad": "3. kartı açınız."
+              }
+            ]
+          }
+        },
+        {
+          "cumle": "ana_23",
+          "metin": "Arama: Performans sorunu."
+        },
+        {
+          "etkilesim": {
+            "id": "k4",
+            "tur": "tikla",
+            "gecis": 0.6,
+            "alanlar": [
+              {
+                "x": 980,
+                "y": 580,
+                "w": 840,
+                "h": 370,
+                "ad": "4. kartı açınız."
+              }
+            ]
+          }
+        },
+        {
+          "cumle": "ana_24",
+          "metin": "Şifre: Güvenlik açığı."
+        },
+        {
+          "cumle": "ana_25",
+          "metin": "Hatalar programın çıktısını farklı biçimlerde etkiler.",
+          "once": 0.4
+        }
+      ]
+    },
+    {
+      "id": "dusunelim",
+      "ad": "Düşünelim",
+      "kam": 0.016,
+      "kuyruk": 1.8,
+      "akis": [
+        {
+          "cumle": "ana_26",
+          "metin": "Hatalar çıktıyı nasıl etkiler?"
+        },
+        {
+          "cumle": "ana_27",
+          "metin": "Çalışan bir program neden hatalı olabilir?",
+          "once": 0.3
+        },
+        {
+          "cumle": "ana_28",
+          "metin": "Doğru sonuç her zaman yeterli midir?",
+          "once": 0.3
+        },
+        {
+          "cumle": "ana_29",
+          "metin": "Beklenen ve hatalı çıktı nasıl karşılaştırılır?",
+          "once": 0.3
+        },
+        {
+          "cumle": "ana_30",
+          "metin": "Bu soruların cevaplarını Öğrenelim bölümünde öğreneceksiniz.",
+          "once": 0.4
+        }
+      ]
+    }
+  ]
+}

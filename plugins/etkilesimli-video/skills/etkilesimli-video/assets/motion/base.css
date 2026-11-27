@@ -1,0 +1,20 @@
+#stage { --ground:#FFFFFF; --main:#2B62B0; --second:#1C2B45; --accent:#B5452F; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+#stage { --paper:color-mix(in srgb, var(--second) 4%, var(--ground)); --haze:color-mix(in srgb, var(--second) 8%, var(--ground)); --mist:color-mix(in srgb, var(--second) 20%, var(--ground)); --steel:color-mix(in srgb, var(--second) 42%, var(--ground)); --slate:color-mix(in srgb, var(--second) 70%, var(--ground)); --glow:color-mix(in srgb, var(--main) 18%, var(--ground)); --ok:#2E7D4F; --warn:#E0A92E; --violet:#6A4FA3; --okwash:color-mix(in srgb, var(--ok) 14%, var(--ground)); --redwash:color-mix(in srgb, var(--accent) 12%, var(--ground)) }
+.ground { position:absolute; inset:0; background:var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:20px } .words > * { margin:0 }
+.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:72px; line-height:1.1; font-weight:700 } .sub { font-size:40px; font-weight:600 }
+.art { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.layer { position:absolute; inset:0; transform-origin:960px 540px }
+.paper { position:absolute; isolation:isolate; padding:16px 30px 18px; font-weight:600; line-height:1.2; color:var(--second) }
+.paper::before, .paper::after { content:''; position:absolute; inset:0; clip-path:var(--torn, none); z-index:-1 }
+.paper::before { background:rgba(0,0,0,.13); transform:translate(4px,6px) }
+.paper::after { background:var(--paper) }
+.paper.navy, .paper.red, .paper.ok, .paper.blue { color:var(--ground) }
+.paper.navy::after { background:var(--second) } .paper.red::after { background:var(--accent) } .paper.ok::after { background:var(--ok) } .paper.blue::after { background:var(--main) }
+.tag { left:50%; top:42px; translate:-50% 0; font-size:48px; padding:16px 42px 18px }
+.paper.tag { color:var(--ground) } .paper.tag::after { background:var(--main) }
+.say { font-size:42px }
+.big { font-size:64px; font-weight:700; line-height:1.15 }
+.w { display:inline-block; white-space:pre }
+.btn { font-size:46px; font-weight:700; padding:18px 56px 20px; text-align:center }
+.num { font-variant-numeric:tabular-nums }

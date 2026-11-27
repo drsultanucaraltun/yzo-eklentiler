@@ -1,0 +1,6 @@
+{
+  "name": "etkilesimli-video",
+  "version": "1.0.0",
+  "description": "Senaryodaki bir bölümü (Hazır mıyız, Öğrenelim vb.) duraklı, etkileşimli bir ders videosuna çevirir: Motion filmi, kayıt listesi, zamanlama ve Articulate'e gömülen oynatıcı.",
+  "author": { "name": "Yapay Zekâ Okulum (YZO)" }
+}
