@@ -27,7 +27,7 @@ Terminal kullanıyorsanız 1–4. adımların yerine tek komut yeterlidir:
 claude plugin install etkilesimli-video --marketplace drsultanucaraltun/yzo-eklentiler
 ```
 
-Kurulum Mac'te denendi.
+Kurulum Mac'te denendi. Daha önce zip paketinden beceriyi elle kurduysanız `~/.claude/skills/etkilesimli-video` klasörünü silin; yoksa listede iki ayrı seçenek görünür.
 
 ## Video hazırlama
 
@@ -40,6 +40,8 @@ Kurulum Mac'te denendi.
 9. Kayıtlar gelince dosyaları proje klasöründeki `ses/` klasörüne koyun. Bütün metin tek bir uzun kayıt olarak geldiyse dosyanın yerini söylemeniz yeterli. Ardından "seslendirme geldi, videoyu güncelle" yazın. Claude filmi kayıt sürelerine göre yeniden zamanlar.
 10. Filmi videoya çevirin (Export): Artifacts panelinde filmi açın, oynatıcı çubuğunun sağındaki **indir** simgesine basın ve **MP4, 720p** seçin. İşlem 15–20 dakika sürer. Bu sürede uygulama penceresi önde, film de aynı sohbette açık kalmalıdır; başka sohbete geçerseniz Export yarıda kalır. Video İndirilenler'e iner.
 11. Claude videoyu oynatıcı klasörüne koyar; durakları, soruları ve sesleri sınar. Hazır olan `oynatici` klasörünü Storyline'da **Ekle → Web Nesnesi** ile slayda ekleyin. İnceleme Articulate Review 360 üzerinden yapılır.
+
+Claude "Motion türü bulunamadı" gibi bir uyarı verirse ekibin sorumlusuna haber verin.
 
 ## Güncelleme
 
