@@ -13,13 +13,15 @@ Yapay Zekâ Okulum (YZO) içerik ekibi için Claude Code eklentileri.
 
 ## Kurulum (bir kez)
 
-Claude masaüstü uygulamasında **Code** sekmesini açın, yeni bir oturum başlatın ve aşağıdaki mesajı olduğu gibi yapıştırıp gönderin:
+1. Claude masaüstü uygulamasında **Code** sekmesini açın ve yeni bir oturum başlatın.
+2. Aşağıdaki mesajı olduğu gibi yapıştırıp gönderin:
 
-> YZO etkileşimli video eklentisini kur. Şu komutu çalıştır: `claude plugin install etkilesimli-video --marketplace drsultanucaraltun/yzo-eklentiler`. `claude` komutu bulunamazsa masaüstü uygulamasıyla gelen komutu kullan: `~/Library/Application Support/Claude/claude-code/` altındaki en yeni `claude.app/Contents/MacOS/claude`.
+   > YZO etkileşimli video eklentisini kur. Şu komutu çalıştır: `claude plugin install etkilesimli-video --marketplace drsultanucaraltun/yzo-eklentiler`. `claude` komutu bulunamazsa masaüstü uygulamasıyla gelen komutu kullan: `~/Library/Application Support/Claude/claude-code/` altındaki en yeni `claude.app/Contents/MacOS/claude`.
 
-Claude komutu çalıştırmak için izin isteyince onay verin. "Successfully installed plugin" yazısı görününce uygulamayı kapatıp yeniden açın. Eklenti yeni oturumlarda kendiliğinden yüklenir.
+3. Claude komutu çalıştırmak için izin isteyince onay verin.
+4. "Successfully installed plugin" yazısı görününce uygulamayı kapatıp yeniden açın.
 
-Terminal kullanıyorsanız aynı işi tek komutla yapabilirsiniz:
+Terminal kullanıyorsanız 1–4. adımların yerine tek komut yeterlidir:
 
 ```bash
 claude plugin install etkilesimli-video --marketplace drsultanucaraltun/yzo-eklentiler
@@ -27,11 +29,15 @@ claude plugin install etkilesimli-video --marketplace drsultanucaraltun/yzo-ekle
 
 Kurulum Mac'te denendi.
 
-## Kullanım
+## Video hazırlama
 
-Claude Code'da senaryo belgesini verip "bu senaryonun Hazır mıyız bölümünden etkileşimli video yap" deyin. Seslendirme geldiğinde "seslendirme geldi, videoyu güncelle" demeniz yeterli.
-
-Seslendirmeyi yapacak kişiye [SESLENDIRME-YONERGESI.md](SESLENDIRME-YONERGESI.md) dosyasını gönderin.
+5. Senaryo belgesini (Word) bir klasöre koyun, örneğin İndirilenler. Code sekmesinde yeni bir oturum açın ve çalışma klasörü olarak bu klasörü seçin.
+6. Belgeyi sohbete sürükleyin ya da adını yazın ve isteğinizi yazın, örneğin: "Bu senaryonun Hazır mıyız bölümünden etkileşimli video yap." Claude bölümü okur ve proje klasörünü açar. Video 3,5 dakikayı aşacaksa neyin kısalacağını size sorar.
+7. Claude filmi yazar ve Artifacts panelinde açar. Filmi izleyin. Değişiklik isteğinizi sohbete yazın ya da filmin ilgili anına yorum bırakıp Claude'a gönderin.
+8. Claude proje klasörüne `ses/KAYIT-LISTESI.txt` ve `SESLENDIRME-YONERGESI.md` dosyalarını koyar. İkisini seslendirmeyi yapacak kişiye gönderin. Yönergenin bir kopyası bu depoda da var: [SESLENDIRME-YONERGESI.md](SESLENDIRME-YONERGESI.md).
+9. Kayıtlar gelince dosyaları proje klasöründeki `ses/` klasörüne koyun. Bütün metin tek bir uzun kayıt olarak geldiyse dosyanın yerini söylemeniz yeterli. Ardından "seslendirme geldi, videoyu güncelle" yazın. Claude filmi kayıt sürelerine göre yeniden zamanlar.
+10. Filmi videoya çevirin (Export): Artifacts panelinde filmi açın, oynatıcı çubuğunun sağındaki **indir** simgesine basın ve **MP4, 720p** seçin. İşlem 15–20 dakika sürer. Bu sürede uygulama penceresi önde, film de aynı sohbette açık kalmalıdır; başka sohbete geçerseniz Export yarıda kalır. Video İndirilenler'e iner.
+11. Claude videoyu oynatıcı klasörüne koyar; durakları, soruları ve sesleri sınar. Hazır olan `oynatici` klasörünü Storyline'da **Ekle → Web Nesnesi** ile slayda ekleyin. İnceleme Articulate Review 360 üzerinden yapılır.
 
 ## Güncelleme
 
