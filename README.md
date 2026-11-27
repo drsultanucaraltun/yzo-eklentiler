@@ -56,6 +56,8 @@ claude plugin update etkilesimli-video@yzo-eklentiler
 
 Ardından uygulamayı yeniden başlatın. Bu komutları da Claude'a çalıştırtabilirsiniz: "YZO eklentilerini güncelle" demeniz yeterli.
 
-## Örnek
+## Örnek videolar
 
-BTY 9.4.1 Hazır mıyız: https://drsultanucaraltun.github.io/egitsel-oyunlar/oyunlar/bty-941-hazir-miyiz/
+- BTY 9.4.1 Algoritma ve Akış Diyagramlarının Test Edilmesi, Hazır mıyız: https://drsultanucaraltun.github.io/egitsel-oyunlar/oyunlar/bty-941-hazir-miyiz/
+- BTY 9.4.2 Algoritma ve Akış Diyagramındaki Hataların Listelenmesi, Hazır mıyız: https://drsultanucaraltun.github.io/egitsel-oyunlar/oyunlar/bty-942-hazir-miyiz/
+- BTY 9.4.3 Hatalı Algoritma ve Akış Diyagramlarının Program Çıktısına Etkisi, Hazır mıyız: https://drsultanucaraltun.github.io/egitsel-oyunlar/oyunlar/bty-943-hazir-miyiz/

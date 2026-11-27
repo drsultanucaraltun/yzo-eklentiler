@@ -4,7 +4,11 @@ Senaryo belgesindeki bir bölümü (Hazır mıyız, Öğrenelim, Düşünelim vb
 
 Kullanım: Claude Code'da "şu senaryodan etkileşimli video yap" deyip senaryo belgesini verin.
 
-Örnek: https://drsultanucaraltun.github.io/egitsel-oyunlar/oyunlar/bty-941-hazir-miyiz/
+Örnek videolar:
+
+- BTY 9.4.1 Algoritma ve Akış Diyagramlarının Test Edilmesi, Hazır mıyız: https://drsultanucaraltun.github.io/egitsel-oyunlar/oyunlar/bty-941-hazir-miyiz/
+- BTY 9.4.2 Algoritma ve Akış Diyagramındaki Hataların Listelenmesi, Hazır mıyız: https://drsultanucaraltun.github.io/egitsel-oyunlar/oyunlar/bty-942-hazir-miyiz/
+- BTY 9.4.3 Hatalı Algoritma ve Akış Diyagramlarının Program Çıktısına Etkisi, Hazır mıyız: https://drsultanucaraltun.github.io/egitsel-oyunlar/oyunlar/bty-943-hazir-miyiz/
 
 ## Kurulum
 
