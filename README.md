@@ -13,15 +13,19 @@ Yapay Zekâ Okulum (YZO) içerik ekibi için Claude Code eklentileri.
 
 ## Kurulum (bir kez)
 
-En kolayı: Claude Code'da yeni bir oturum açın ve şunu yazın:
+Claude masaüstü uygulamasında **Code** sekmesini açın, yeni bir oturum başlatın ve aşağıdaki mesajı olduğu gibi yapıştırıp gönderin:
 
-> Terminalde `claude plugin install etkilesimli-video --marketplace drsultanucaraltun/yzo-eklentiler` komutunu çalıştır.
+> YZO etkileşimli video eklentisini kur. Şu komutu çalıştır: `claude plugin install etkilesimli-video --marketplace drsultanucaraltun/yzo-eklentiler`. `claude` komutu bulunamazsa masaüstü uygulamasıyla gelen komutu kullan: `~/Library/Application Support/Claude/claude-code/` altındaki en yeni `claude.app/Contents/MacOS/claude`.
 
-Claude komutu çalıştırınca uygulamayı kapatıp yeniden açın (ya da yeni bir oturum başlatın). Terminali kullanıyorsanız komutu kendiniz de yazabilirsiniz:
+Claude komutu çalıştırmak için izin isteyince onay verin. "Successfully installed plugin" yazısı görününce uygulamayı kapatıp yeniden açın. Eklenti yeni oturumlarda kendiliğinden yüklenir.
+
+Terminal kullanıyorsanız aynı işi tek komutla yapabilirsiniz:
 
 ```bash
 claude plugin install etkilesimli-video --marketplace drsultanucaraltun/yzo-eklentiler
 ```
+
+Kurulum Mac'te denendi.
 
 ## Kullanım
 
@@ -40,7 +44,7 @@ claude plugin marketplace update yzo-eklentiler
 claude plugin update etkilesimli-video@yzo-eklentiler
 ```
 
-Ardından uygulamayı yeniden başlatın. Bu iki komutu da Claude'a çalıştırtabilirsiniz.
+Ardından uygulamayı yeniden başlatın. Bu komutları da Claude'a çalıştırtabilirsiniz: "YZO eklentilerini güncelle" demeniz yeterli.
 
 ## Örnek
 
