@@ -33,6 +33,8 @@ Kurulum Mac'te denendi.
 
 5. Senaryo belgesini (Word) bir klasöre koyun, örneğin İndirilenler. Code sekmesinde yeni bir oturum açın ve çalışma klasörü olarak bu klasörü seçin.
 6. Belgeyi sohbete sürükleyin ya da adını yazın ve isteğinizi yazın, örneğin: "Bu senaryonun Hazır mıyız bölümünden etkileşimli video yap." Claude bölümü okur ve proje klasörünü açar. Video 3,5 dakikayı aşacaksa neyin kısalacağını size sorar.
+
+   **Eklentiyi çağırmak:** Ayrı bir komut gerekmez. Mesajda "etkileşimli video" geçtiğinde Claude eklentiyi kendiliğinden kullanır. Garantiye almak isterseniz mesaj kutusuna `/etk` yazın, açılan listeden **etkilesimli-video:etkilesimli-video** seçeneğini seçin ve isteğinizi aynı satırın devamına yazın.
 7. Claude filmi yazar ve Artifacts panelinde açar. Filmi izleyin. Değişiklik isteğinizi sohbete yazın ya da filmin ilgili anına yorum bırakıp Claude'a gönderin.
 8. Claude proje klasörüne `ses/KAYIT-LISTESI.txt` ve `SESLENDIRME-YONERGESI.md` dosyalarını koyar. İkisini seslendirmeyi yapacak kişiye gönderin. Yönergenin bir kopyası bu depoda da var: [SESLENDIRME-YONERGESI.md](SESLENDIRME-YONERGESI.md).
 9. Kayıtlar gelince dosyaları proje klasöründeki `ses/` klasörüne koyun. Bütün metin tek bir uzun kayıt olarak geldiyse dosyanın yerini söylemeniz yeterli. Ardından "seslendirme geldi, videoyu güncelle" yazın. Claude filmi kayıt sürelerine göre yeniden zamanlar.
